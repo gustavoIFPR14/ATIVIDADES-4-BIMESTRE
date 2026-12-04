@@ -1,0 +1,33 @@
+
+<?php
+
+// Digitar o nome completo
+echo "Digite seu nome completo: ";
+$nome = trim(fgets(STDIN));
+
+// 1. Quantidade de caracteres sem espaços
+$semEspacos = str_replace(" ", "", $nome);
+$quantidade = mb_strlen($semEspacos);
+
+// 2. Nome em letras maiúsculas
+$maiusculo = strtoupper($nome);
+
+// 3. Nome em letras minúsculas
+$minusculo = strtolower($nome);
+
+// 4. Primeiro nome
+$partes = explode(" ", $nome);
+$primeiroNome = $partes[0];
+
+// 5. Substituir a letra "a" por "@"
+$substituido = str_ireplace("a", "@", $nome);
+
+// Exibir resultados
+echo "\nNome completo: " . $nome;
+echo "\nQuantidade de caracteres: " . $quantidade;
+echo "\nNome em maiusculas: " . $maiusculo;
+echo "\nNome em minusculas: " . $minusculo;
+echo "\nPrimeiro nome: " . $primeiroNome;
+echo "\nNome com a substituido por @: " . $substituido;
+
+?>

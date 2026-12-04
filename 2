@@ -1,0 +1,82 @@
+
+<?php
+
+// Ler o livro
+$texto = file_get_contents("https://raw.githubusercontent.com/jeffersonchaves/txtbooks/refs/heads/master/alice_pt_br.txt");
+
+if ($texto === false) {
+    die("Erro: arquivo alice.txt nao encontrado!");
+}
+
+// Converter o texto para minusculas
+$textoMinusculo = mb_strtolower($texto, "UTF-8");
+
+// QUESTAO 6
+echo "QUESTAO 6 - TAMANHO DO LIVRO\n";
+
+$bytes = strlen($texto);
+$caracteres = mb_strlen($texto, "UTF-8");
+
+echo "Tamanho em bytes: " . $bytes . "\n";
+echo "Tamanho em caracteres: " . $caracteres . "\n\n";
+
+// QUESTAO 7
+echo "QUESTAO 7 - REFLEXAO\n";
+
+echo "A quantidade de bytes e caracteres e diferente porque alguns caracteres especiais e com acentuação ocupam mais de um byte no UTF-8.\n\n";
+
+// QUESTAO 8
+echo "QUESTAO 8 - QUANTIDADE DE LINHAS\n";
+
+$linhas = substr_count($texto, "\n");
+
+echo "Quantidade de linhas: " . $linhas . "\n\n";
+
+// QUESTAO 9
+echo "QUESTAO 9 - OCORRENCIAS DE ALICE\n";
+
+$alice = substr_count($texto, "Alice");
+
+echo '"Alice" aparece ' . $alice . " vezes.\n\n";
+
+// QUESTAO 10
+echo "QUESTAO 10 - TESTES DE CONTAGEM\n";
+
+$aliceMinusculo = substr_count($texto, "alice");
+
+$aliceConvertido = substr_count($textoMinusculo, "alice");
+
+echo "A) Alice em minusculo no texto original: " . $aliceMinusculo . "\n";
+
+echo "B) Alice no texto convertido para minusculas: " . $aliceConvertido . "\n\n";
+
+// QUESTAO 11
+echo "QUESTAO 11 - PALAVRAS TERMINADAS EM MENTE\n";
+
+$mente = substr_count($textoMinusculo, "mente");
+
+echo "Ocorrencias do sufixo mente: " . $mente . "\n\n";
+
+// QUESTAO 12
+echo "QUESTAO 12 - COMPARACAO DE PALAVRAS\n";
+
+$palavras = ["rei", "gato", "a"];
+
+foreach ($palavras as $palavra) {
+
+    $substring = substr_count($textoMinusculo, $palavra);
+
+    preg_match_all('/\b' . $palavra . '\b/u', $textoMinusculo, $resultado);
+
+    $palavraInteira = count($resultado[0]);
+
+    echo "\nPalavra: " . $palavra . "\n";
+
+    echo "substr_count: " . $substring . "\n";
+
+    echo "preg_match_all: " . $palavraInteira . "\n";
+}
+
+echo "\nFIM DA ANALISE DO LIVRO!\n";
+
+?>
